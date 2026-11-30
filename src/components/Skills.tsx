@@ -1,14 +1,24 @@
 "use client";
-import { motion, useScroll, useTransform } from "framer-motion";
 import { useReveal } from "@/components/useReveal";
-import { SKILLS } from "@/components/data";
 import Image from "next/image";
 import { useState } from "react";
 
-const categories = ["frontend", "library", "env"];
+const SKILL_ITEMS = [
+  { name: "HTML5", src: "/logo/html5.svg", category: "frontend" },
+  { name: "CSS3", src: "/logo/css3.svg", category: "frontend" },
+  { name: "JavaScript", src: "/logo/js.svg", category: "frontend" },
+  { name: "TypeScript", src: "/logo/ts.svg", category: "frontend" },
+  { name: "Sass", src: "/logo/sass.svg", category: "library" },
+  { name: "Bootstrap", src: "/logo/bootstrap.svg", category: "library" },
+  { name: "Tailwind CSS", src: "/logo/tailwind.svg", category: "library" },
+  { name: "Styled Components", src: "/logo/styled.svg", category: "library" },
+  { name: "React", src: "/logo/react.svg", category: "frontend" },
+  { name: "Next.js", src: "/logo/next.svg", category: "frontend" },
+  { name: "GitHub", src: "/logo/github.svg", category: "env" },
+  { name: "GitLab", src: "/logo/lab.svg", category: "env" },
+];
+
 export default function Skills() {
-  const topRef = useReveal<HTMLDivElement>();
-  const rowRef = useReveal<HTMLDivElement>(100);
   const headRef = useReveal<HTMLDivElement>();
   const [active, setActive] = useState("frontend");
 
@@ -38,42 +48,19 @@ export default function Skills() {
             </li>
           </ul>
           <div className="skill_badges">
-            <div className={`skills ${active === "frontend" ? "active" : "blur"}`}>
-              <Image src="/logo/html5.svg" alt="html5" fill />
-            </div>
-            <div className={`skills ${active === "frontend" ? "active" : "blur"}`}>
-              <Image src="/logo/css3.svg" alt="css3" fill />
-            </div>
-            <div className={`skills ${active === "frontend" ? "active" : "blur"}`}>
-              <Image src="/logo/js.svg" alt="js" fill />
-            </div>
-            <div className={`skills ${active === "frontend" ? "active" : "blur"}`}>
-              <Image src="/logo/ts.svg" alt="ts" fill />
-            </div>
-            <div className={`skills ${active === "library" ? "active" : "blur"}`}>
-              <Image src="/logo/sass.svg" alt="sass" fill />
-            </div>
-            <div className={`skills ${active === "library" ? "active" : "blur"}`}>
-              <Image src="/logo/bootstrap.svg" alt="bootstrap" fill />
-            </div>
-            <div className={`skills ${active === "library" ? "active" : "blur"}`}>
-              <Image src="/logo/tailwind.svg" alt="tailwind" fill />
-            </div>
-            <div className={`skills ${active === "library" ? "active" : "blur"}`}>
-              <Image src="/logo/styled.svg" alt="styled" fill />
-            </div>
-            <div className={`skills ${active === "frontend" ? "active" : "blur"}`}>
-              <Image src="/logo/react.svg" alt="react" fill />
-            </div>
-            <div className={`skills ${active === "frontend" ? "active" : "blur"}`}>
-              <Image src="/logo/next.svg" alt="next" fill />
-            </div>
-            <div className={`skills ${active === "env" ? "active" : "blur"}`}>
-              <Image src="/logo/github.svg" alt="github" fill />
-            </div>
-            <div className={`skills ${active === "env" ? "active" : "blur"}`}>
-              <Image src="/logo/lab.svg" alt="lab" fill />
-            </div>
+            {SKILL_ITEMS.map((skill) => (
+              <div
+                key={skill.name}
+                className={`skills ${active === skill.category ? "active" : "blur"}`}
+                tabIndex={0}
+                aria-label={skill.name}
+              >
+                <Image src={skill.src} alt={skill.name} fill />
+                <span className="skill_tooltip" role="tooltip">
+                  {skill.name}
+                </span>
+              </div>
+            ))}
           </div>
         </div>
       </div>
